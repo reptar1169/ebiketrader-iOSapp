@@ -14,6 +14,7 @@
 		A1126AF93054F31200466A97 /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = A1126AF83054F31200466A97 /* GoogleSignInSwift */; };
 		A1126B0B3054FEFB00466A97 /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = A1126B0A3054FEFB00466A97 /* FirebaseMessaging */; };
 		A1126B603055B77E00466A97 /* FirebaseFunctions in Frameworks */ = {isa = PBXBuildFile; productRef = A1126B5F3055B77E00466A97 /* FirebaseFunctions */; };
+		A1126B633055B77E00466A97 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = A1126B623055B77E00466A97 /* FirebaseAnalytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -48,6 +49,7 @@
 			files = (
 				A1126AF73054F31200466A97 /* GoogleSignIn in Frameworks */,
 				A1126B603055B77E00466A97 /* FirebaseFunctions in Frameworks */,
+				A1126B633055B77E00466A97 /* FirebaseAnalytics in Frameworks */,
 				A1126AD43054EE7600466A97 /* FirebaseAuth in Frameworks */,
 				A1126B0B3054FEFB00466A97 /* FirebaseMessaging in Frameworks */,
 				A1126ADA3054EE7600466A97 /* FirebaseStorage in Frameworks */,
@@ -110,6 +112,7 @@
 				A1126AF83054F31200466A97 /* GoogleSignInSwift */,
 				A1126B0A3054FEFB00466A97 /* FirebaseMessaging */,
 				A1126B5F3055B77E00466A97 /* FirebaseFunctions */,
+				A1126B623055B77E00466A97 /* FirebaseAnalytics */,
 			);
 			productName = ebiketrader;
 			productReference = A1126A8A3054EAB100466A97 /* ebiketrader.app */;
@@ -440,6 +443,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = A1126AD23054EE7600466A97 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseFunctions;
+		};
+		A1126B623055B77E00466A97 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = A1126AD23054EE7600466A97 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

@@ -391,6 +391,7 @@ struct ListingFormView: View {
                         plan: plan,
                         progress: onProgress
                     )
+                    AppAnalytics.listingPosted(listingId: listingId)
                 }
 
                 isSaving = false
