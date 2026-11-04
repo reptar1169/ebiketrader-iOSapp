@@ -305,10 +305,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ebiketrader/ebiketrader.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = F54YTSCT8G;
 				ENABLE_PREVIEWS = YES;
-				OTHER_LDFLAGS = "-ObjC";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ebiketrader/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "eBikeTrader uses your camera so you can photograph your bike while listing it.";
@@ -320,7 +319,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.4.2;
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.reptar.ebiketrader;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -340,10 +340,9 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ebiketrader/ebiketrader.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = F54YTSCT8G;
 				ENABLE_PREVIEWS = YES;
-				OTHER_LDFLAGS = "-ObjC";
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ebiketrader/Info.plist;
 				INFOPLIST_KEY_NSCameraUsageDescription = "eBikeTrader uses your camera so you can photograph your bike while listing it.";
@@ -355,7 +354,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.4.2;
+				OTHER_LDFLAGS = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = com.reptar.ebiketrader;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
@@ -397,7 +397,7 @@
 			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 12.19.1;
+				minimumVersion = 12.19.3;
 			};
 		};
 		A1126AF53054F31200466A97 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
