@@ -29,14 +29,53 @@ struct ListingInput: Equatable {
     var city = ""
     var state = ""
 
-    /// Same three the website's ListingForm requires.
+    /// Same checks, in the same order, as the website's ListingForm.
     var validationError: String? {
         if title.trimmed.isEmpty || brand.trimmed.isEmpty || price == nil {
             return "Title, brand, and price are required."
         }
+        // Location is required now that listings come from all over the
+        // country: one with no city can't be found by a local search, and
+        // the map has nothing to place it on.
+        if state.trimmed.isEmpty {
+            return "Pick the state the bike is in."
+        }
+        if let problem = Self.cityProblem(Self.normalizeCity(city)) {
+            return problem
+        }
         if let price, price < 0 || !price.isFinite {
             return "Enter a valid price."
         }
+        return nil
+    }
+
+    // Keep normalizeCity/cityProblem in sync with ListingForm.tsx on the
+    // website and onListingWrite in its functions/index.js.
+
+    /// A city typed all lowercase or all caps is title-cased ("aneta" and
+    /// "ANETA" both become "Aneta"; hyphens and apostrophes keep their inner
+    /// capital: Winston-Salem, O'Fallon). Mixed case is the seller's own
+    /// spelling and is kept, so McAllen and DeKalb survive.
+    static func normalizeCity(_ raw: String) -> String {
+        let city = raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
+        guard city == city.lowercased() || city == city.uppercased() else { return city }
+        var result = ""
+        var capitalizeNext = true
+        for ch in city.lowercased() {
+            result += capitalizeNext ? ch.uppercased() : String(ch)
+            capitalizeNext = ch == " " || ch == "-" || ch == "'" || ch == "\u{2019}"
+        }
+        return result
+    }
+
+    /// A city name, not an address. Catches a pasted street and ZIP
+    /// ("Williamson New York 14589") without rejecting the small towns the
+    /// city catalog doesn't happen to list.
+    static func cityProblem(_ city: String) -> String? {
+        if city.isEmpty { return "Add the city the bike is in." }
+        if city.contains(where: \.isNumber) { return "Just the city name — no ZIP code or street address." }
+        if city.contains(",") { return "Just the city name — the state goes in its own field." }
+        if city.count > 50 { return "That looks too long for a city name." }
         return nil
     }
 
@@ -81,7 +120,7 @@ struct ListingInput: Equatable {
             "wheelSize": wheelSize.trimmed,
             "color": color.trimmed,
             "description": listingDescription.trimmed,
-            "city": city.trimmed,
+            "city": Self.normalizeCity(city),
             "state": state.trimmed,
         ]
     }
